@@ -1,0 +1,121 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-paper: #f1efe9;
+  --color-ink: #1b1f23;
+  --color-surface: #f1efe9;
+  --color-foreground: #1b1f23;
+  --color-muted: #6b6560;
+  --color-ledger-line: #c9c2b4;
+  --color-grade-crimson: #a0273a;
+  --color-moss: #3d6b4f;
+  --color-brass: #b98a2e;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-surface: #1b1f23;
+  --color-foreground: #f1efe9;
+  --color-muted: #9a948c;
+}
+
+body {
+  @apply bg-surface text-foreground antialiased font-sans;
+}
+
+.font-data {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.card-surface {
+  @apply bg-surface border border-ledger-line shadow-lift;
+}
+
+.ledger-row {
+  @apply flex items-stretch border-b border-ledger-line last:border-b-0;
+}
+
+.ledger-row:hover {
+  background-color: rgba(27, 31, 35, 0.04);
+}
+
+html.dark .ledger-row:hover {
+  background-color: rgba(241, 239, 233, 0.04);
+}
+
+.page-shell {
+  @apply min-h-screen bg-surface;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  @apply bg-ledger-line rounded-full;
+}
+
+/* Margin rail stroke-draw animation */
+@keyframes margin-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.margin-rail-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: margin-draw 250ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .margin-rail-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.margin-rail-fade {
+  animation: margin-fade 200ms ease-out forwards;
+}
+
+@keyframes margin-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .margin-rail-fade {
+    animation: margin-fade 150ms ease-out forwards;
+  }
+}
+
+/* Autofill */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset !important;
+  -webkit-text-fill-color: var(--color-foreground) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
